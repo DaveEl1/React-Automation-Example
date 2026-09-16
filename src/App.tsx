@@ -7,8 +7,9 @@ import { HomePage } from './components/HomePage';
 import { ProductForm } from './components/ProductForm';
 import { ProductTable } from './components/ProductTable';
 import { StatusBanner } from './components/StatusBanner';
+import { UiElementsPage } from './components/UiElementsPage';
 
-type View = 'home' | 'products';
+type View = 'home' | 'products' | 'ui-elements';
 
 type FormState = { mode: 'create' } | { mode: 'edit'; product: Product };
 
@@ -108,13 +109,26 @@ export default function App() {
             >
               Products
             </button>
+            <button
+              type="button"
+              className={view === 'ui-elements' ? 'nav-link active' : 'nav-link'}
+              onClick={() => setView('ui-elements')}
+            >
+              UI Elements
+            </button>
           </nav>
         </div>
       </header>
 
-      {view === 'home' ? (
+      {view === 'home' && (
         <HomePage onNavigateToProducts={() => setView('products')} />
-      ) : (
+      )}
+
+      {view === 'ui-elements' && (
+        <UiElementsPage />
+      )}
+
+      {view === 'products' && (
         <main className="page">
           <div className="toolbar">
             <h1>Products</h1>
