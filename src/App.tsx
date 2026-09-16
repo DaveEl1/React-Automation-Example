@@ -1,73 +1,74 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createProductsApi } from './api/productsApi';
-import type { CreateProductInput, Product } from './types/product';
+import type { Product } from './types/product';
 import { useProducts } from './hooks/useProducts';
 import { ConfirmDialog } from './components/ConfirmDialog';
+import { HomePage } from './components/HomePage';
 import { ProductForm } from './components/ProductForm';
 import { ProductTable } from './components/ProductTable';
 import { StatusBanner } from './components/StatusBanner';
 
-type FormMode = 'create' | 'edit';
+type View = 'home' | 'products';
+
+type FormState = { mode: 'create' } | { mode: 'edit'; product: Product };
 
 export default function App() {
+  const [view, setView] = useState<View>('home');
   const [simulateErrors, setSimulateErrors] = useState(false);
   const simulateErrorsRef = useRef(simulateErrors);
-  simulateErrorsRef.current = simulateErrors;
 
-  const api = useMemo(() => createProductsApi({ shouldFail: () => simulateErrorsRef.current }), []);
-  const { products, isLoading, error, refresh } = useProducts(api);
+  useEffect(() => {
+    simulateErrorsRef.current = simulateErrors;
+  }, [simulateErrors]);
 
-  const [formMode, setFormMode] = useState<FormMode | null>(null);
-  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const api = useMemo(
+    () => createProductsApi({ shouldFail: () => simulateErrorsRef.current }),
+    [],
+  );
+  const { products, isLoading, error, refresh, createProduct, updateProduct, deleteProduct } = useProducts(api);
+
+  const [formState, setFormState] = useState<FormState>({ mode: 'create' });
   const [isSubmitting, setIsSubmitting] = useState(false);
-
   const [deleteTarget, setDeleteTarget] = useState<Product | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
-  const openCreateForm = (): void => {
-    setEditingProduct(null);
-    setFormMode('create');
-  };
+  const editingId = formState.mode === 'edit' ? formState.product.id : null;
+  const existingSkus = useMemo(
+    () => products.filter((product) => product.id !== editingId).map((product) => product.sku),
+    [products, editingId],
+  );
+
+  const openCreateForm = (): void => setFormState({ mode: 'create' });
 
   const openEditForm = (product: Product): void => {
-    setEditingProduct(product);
-    setFormMode('edit');
+    setFormState({ mode: 'edit', product });
   };
 
-  const closeForm = (): void => {
-    if (!isSubmitting) {
-      setFormMode(null);
-      setEditingProduct(null);
-    }
-  };
-
-  const handleSubmit = async (input: CreateProductInput): Promise<void> => {
+  const handleCreateSubmit = async (input: Parameters<typeof createProduct>[0]): Promise<void> => {
     setIsSubmitting(true);
     try {
-      if (formMode === 'edit' && editingProduct) {
-        await api.updateProduct(editingProduct.id, input);
-      } else {
-        await api.createProduct(input);
-      }
-      setFormMode(null);
-      setEditingProduct(null);
-      refresh();
+      await createProduct(input);
+      openCreateForm();
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const requestDelete = (product: Product): void => {
-    setDeleteError(null);
-    setDeleteTarget(product);
+  const handleUpdateSubmit = async (input: Parameters<typeof updateProduct>[1]): Promise<void> => {
+    if (formState.mode !== 'edit') return;
+    setIsSubmitting(true);
+    try {
+      await updateProduct(formState.product.id, input);
+      openCreateForm();
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const cancelDelete = (): void => {
-    if (!isDeleting) {
-      setDeleteTarget(null);
-      setDeleteError(null);
-    }
+  const closeDeleteDialog = (): void => {
+    setDeleteTarget(null);
+    setDeleteError(null);
   };
 
   const confirmDelete = async (): Promise<void> => {
@@ -75,79 +76,100 @@ export default function App() {
     setIsDeleting(true);
     setDeleteError(null);
     try {
-      await api.deleteProduct(deleteTarget.id);
-      setDeleteTarget(null);
-      refresh();
+      await deleteProduct(deleteTarget.id);
+      closeDeleteDialog();
     } catch (err) {
-      setDeleteError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+      setDeleteError(err instanceof Error ? err.message : 'Something went wrong while deleting the product.');
     } finally {
       setIsDeleting(false);
     }
   };
 
-  const isBusy = isLoading || isSubmitting || isDeleting;
-  const existingSkusForForm = useMemo(
-    () => products.filter((product) => product.id !== editingProduct?.id).map((product) => product.sku),
-    [products, editingProduct],
-  );
-
   return (
-    <div className="app">
-      <header className="app-header">
-        <h1>Product Catalog</h1>
-        <label className="error-toggle">
-          <input
-            type="checkbox"
-            checked={simulateErrors}
-            onChange={(event) => setSimulateErrors(event.target.checked)}
-          />
-          Simulate API errors
-        </label>
+    <div className="app-shell">
+      <header className="site-header">
+        <div className="site-header-inner">
+          <button type="button" className="brand" onClick={() => setView('home')}>
+            <span className="brand-mark" aria-hidden="true"></span>
+            Reach Catalog
+          </button>
+          <nav className="site-nav">
+            <button
+              type="button"
+              className={view === 'home' ? 'nav-link active' : 'nav-link'}
+              onClick={() => setView('home')}
+            >
+              Home
+            </button>
+            <button
+              type="button"
+              className={view === 'products' ? 'nav-link active' : 'nav-link'}
+              onClick={() => setView('products')}
+            >
+              Products
+            </button>
+          </nav>
+        </div>
       </header>
 
-      <main>
-        {isLoading ? (
-          <StatusBanner kind="loading" />
-        ) : error ? (
-          <StatusBanner kind="error" message={error} onRetry={refresh} />
-        ) : (
-          <>
-            <div className="toolbar">
-              <button type="button" className="btn btn-primary" disabled={isBusy} onClick={openCreateForm}>
-                Add product
-              </button>
-            </div>
-            <ProductTable products={products} isBusy={isBusy} onEditProduct={openEditForm} onRequestDelete={requestDelete} />
-          </>
-        )}
-      </main>
-
-      {formMode && (
-        <div className="modal-overlay">
-          <div className="modal" role="dialog" aria-modal="true">
-            <ProductForm
-              title={formMode === 'create' ? 'Add product' : `Edit ${editingProduct?.name ?? ''}`}
-              submitLabel={formMode === 'create' ? 'Create product' : 'Save changes'}
-              initialValues={editingProduct ?? undefined}
-              existingSkus={existingSkusForForm}
-              isSubmitting={isSubmitting}
-              onSubmit={handleSubmit}
-              onCancel={closeForm}
-            />
+      {view === 'home' ? (
+        <HomePage onNavigateToProducts={() => setView('products')} />
+      ) : (
+        <main className="page">
+          <div className="toolbar">
+            <h1>Products</h1>
+            <label className="error-toggle">
+              <input
+                type="checkbox"
+                checked={simulateErrors}
+                onChange={(event) => setSimulateErrors(event.target.checked)}
+              />
+              Simulate API errors
+            </label>
           </div>
-        </div>
-      )}
 
-      {deleteTarget && (
-        <ConfirmDialog
-          title="Delete product"
-          message={`Are you sure you want to delete "${deleteTarget.name}"? This cannot be undone.`}
-          confirmLabel="Delete"
-          isBusy={isDeleting}
-          error={deleteError}
-          onConfirm={() => void confirmDelete()}
-          onCancel={cancelDelete}
-        />
+          {isLoading ? (
+            <StatusBanner kind="loading" />
+          ) : error ? (
+            <StatusBanner kind="error" message={error} onRetry={() => refresh()} />
+          ) : null}
+
+          {!isLoading && !error && (
+            <>
+              <ProductForm
+                key={formState.mode === 'edit' ? formState.product.id : 'create'}
+                title={formState.mode === 'edit' ? `Edit ${formState.product.name}` : 'Add a product'}
+                submitLabel={formState.mode === 'edit' ? 'Save changes' : 'Add product'}
+                initialValues={formState.mode === 'edit' ? formState.product : undefined}
+                existingSkus={existingSkus}
+                isSubmitting={isSubmitting}
+                onSubmit={formState.mode === 'edit' ? handleUpdateSubmit : handleCreateSubmit}
+                onCancel={() => openCreateForm()}
+              />
+              <ProductTable
+                products={products}
+                isBusy={isLoading || isDeleting}
+                onEditProduct={openEditForm}
+                onRequestDelete={(product) => {
+                  setDeleteTarget(product);
+                  setDeleteError(null);
+                }}
+              />
+            </>
+          )}
+
+          {deleteTarget && (
+            <ConfirmDialog
+              title="Delete product"
+              message={`Are you sure you want to delete "${deleteTarget.name}" (${deleteTarget.sku})? This cannot be undone.`}
+              confirmLabel="Delete product"
+              isBusy={isDeleting}
+              error={deleteError}
+              onConfirm={() => void confirmDelete()}
+              onCancel={closeDeleteDialog}
+            />
+          )}
+        </main>
       )}
     </div>
   );
