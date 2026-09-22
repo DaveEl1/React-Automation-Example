@@ -1,18 +1,15 @@
 import { useState } from 'react';
-import { ElementBlock } from './ElementBlock';
 
 export function DateInputElement() {
   const [value, setValue] = useState('');
 
   return (
-    <ElementBlock name="date-input" title="Date Input" output={value || 'No date selected'}>
-      <input
-        id="ui-date-input"
-        data-testid="ui-date-input"
-        type="date"
-        value={value}
-        onChange={(event) => setValue(event.target.value)}
-      />
-    </ElementBlock>
+    <section className="ui-element-block">
+      <h3>Date input</h3>
+      <div className="ui-element-controls">
+        <input type="date" value={value} onChange={(e) => setValue(e.target.value)} />
+      </div>
+      <p className="output-box">{value ? `Selected date: ${value}` : 'No date selected'}</p>
+    </section>
   );
 }

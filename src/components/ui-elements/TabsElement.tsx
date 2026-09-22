@@ -1,31 +1,32 @@
 import { useState } from 'react';
-import { ElementBlock } from './ElementBlock';
 
-const TABS = [
-  { id: 'tab1', label: 'Tab 1', content: 'Content for Tab 1' },
-  { id: 'tab2', label: 'Tab 2', content: 'Content for Tab 2' },
-  { id: 'tab3', label: 'Tab 3', content: 'Content for Tab 3' },
+const tabs = [
+  { id: 'overview', label: 'Overview', content: 'A high-level summary of the dashboard.' },
+  { id: 'activity', label: 'Activity', content: 'Recent activity: login, file upload, settings change.' },
+  { id: 'settings', label: 'Settings', content: 'Configure your preferences here.' },
 ];
 
 export function TabsElement() {
-  const [activeId, setActiveId] = useState('tab1');
+  const [active, setActive] = useState('overview');
 
   return (
-    <ElementBlock name="tabs" title="Tabs" output={`Active tab: ${TABS.find((tab) => tab.id === activeId)?.label}`}>
-      <div className="tabs">
-        {TABS.map((tab) => (
+    <section className="ui-element-block">
+      <h3>Tabs</h3>
+      <div role="tablist" className="tabs">
+        {tabs.map((tab) => (
           <button
             key={tab.id}
             type="button"
-            data-testid={`ui-tab-${tab.id}`}
-            className={activeId === tab.id ? 'tab active' : 'tab'}
-            onClick={() => setActiveId(tab.id)}
+            role="tab"
+            aria-selected={active === tab.id}
+            className={active === tab.id ? 'active' : ''}
+            onClick={() => setActive(tab.id)}
           >
             {tab.label}
           </button>
         ))}
       </div>
-      <p>{TABS.find((tab) => tab.id === activeId)?.content}</p>
-    </ElementBlock>
+      <p className="output-box">{tabs.find((t) => t.id === active)?.content}</p>
+    </section>
   );
 }

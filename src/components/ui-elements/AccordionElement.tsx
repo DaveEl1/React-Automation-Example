@@ -1,30 +1,25 @@
 import { useState } from 'react';
-import { ElementBlock } from './ElementBlock';
 
-const ITEMS = [
-  { id: 1, title: 'Section One', content: 'This is the first accordion section.' },
-  { id: 2, title: 'Section Two', content: 'This is the second accordion section.' },
-  { id: 3, title: 'Section Three', content: 'This is the third accordion section.' },
+const items = [
+  { title: 'Shipping information', content: 'Orders ship within 2 business days. Tracking numbers are emailed once dispatched.' },
+  { title: 'Returns and refunds', content: 'Items can be returned within 30 days for a full refund to the original payment method.' },
+  { title: 'Warranty coverage', content: 'All products include a 12-month warranty covering manufacturing defects.' },
 ];
 
 export function AccordionElement() {
-  const [openId, setOpenId] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <ElementBlock name="accordion" title="Accordion" output={openId ? `Open: ${ITEMS.find((item) => item.id === openId)?.title}` : 'All sections closed'}>
-      {ITEMS.map((item) => (
-        <div key={item.id} className="accordion-item">
-          <button
-            type="button"
-            data-testid={`ui-accordion-header-${item.id}`}
-            onClick={() => setOpenId(openId === item.id ? null : item.id)}
-            aria-expanded={openId === item.id}
-          >
+    <section className="ui-element-block">
+      <h3>Accordion</h3>
+      {items.map((item, index) => (
+        <div key={item.title} className="accordion-item">
+          <button type="button" onClick={() => setOpenIndex(openIndex === index ? null : index)}>
             {item.title}
           </button>
-          {openId === item.id && <div className="accordion-content">{item.content}</div>}
+          {openIndex === index && <div className="accordion-content">{item.content}</div>}
         </div>
       ))}
-    </ElementBlock>
+    </section>
   );
 }

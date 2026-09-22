@@ -230,7 +230,21 @@ body {
   font-size: 0.95rem;
 }
 
-.field input:focus {
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
   outline: 2px solid var(--primary);
   outline-offset: 1px;
 }
@@ -434,6 +448,29 @@ main {
   border-radius: 6px;
   font-size: 0.85rem;
   color: var(--muted);
+}
+
+.output-box.success {
+  background: #ecfdf3;
+  color: #166534;
+}
+
+.output-box.error {
+  background: #fdf3f3;
+  color: #7f1d1d;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.radio-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 .checkbox-label {

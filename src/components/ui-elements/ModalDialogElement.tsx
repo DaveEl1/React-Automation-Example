@@ -1,25 +1,41 @@
-import { useState } from 'react';
-import { ElementBlock } from './ElementBlock';
+import { useEffect, useState } from 'react';
 
 export function ModalDialogElement() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   return (
-    <ElementBlock name="modal" title="Modal Dialog" output={isOpen ? 'Modal is open' : 'Modal is closed'}>
-      <button type="button" data-testid="ui-modal-open" onClick={() => setIsOpen(true)}>
-        Open Modal
-      </button>
-      {isOpen && (
-        <div className="modal-overlay">
-          <div className="modal" role="dialog" aria-modal="true">
-            <h4>Modal Title</h4>
-            <p>This is a modal dialog example.</p>
-            <button type="button" data-testid="ui-modal-close" onClick={() => setIsOpen(false)}>
+    <section className="ui-element-block">
+      <h3>Modal dialog</h3>
+      <div className="ui-element-controls">
+        <button type="button" className="btn btn-primary" onClick={() => setOpen(true)}>
+          Open modal
+        </button>
+      </div>
+      {open && (
+        <div
+          className="modal-overlay"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setOpen(false);
+          }}
+        >
+          <div className="modal">
+            <h3>Confirm action</h3>
+            <p>This modal can be closed with the button, by clicking outside, or pressing Escape.</p>
+            <button type="button" className="btn btn-primary" onClick={() => setOpen(false)}>
               Close
             </button>
           </div>
         </div>
       )}
-    </ElementBlock>
+    </section>
   );
 }

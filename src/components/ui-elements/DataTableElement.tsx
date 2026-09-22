@@ -1,61 +1,60 @@
 import { useState } from 'react';
-import { ElementBlock } from './ElementBlock';
 
-interface Row {
-  id: number;
-  name: string;
-  email: string;
-}
+type Row = { id: number; name: string; category: string; price: number };
 
-const INITIAL_ROWS: Row[] = [
-  { id: 1, name: 'Alice', email: 'alice@example.com' },
-  { id: 2, name: 'Bob', email: 'bob@example.com' },
-  { id: 3, name: 'Carol', email: 'carol@example.com' },
+const rows: Row[] = [
+  { id: 1, name: 'Standing desk', category: 'Furniture', price: 499 },
+  { id: 2, name: 'Mechanical keyboard', category: 'Accessories', price: 129 },
+  { id: 3, name: 'Monitor arm', category: 'Accessories', price: 89 },
+  { id: 4, name: 'Office chair', category: 'Furniture', price: 349 },
+  { id: 5, name: 'USB-C hub', category: 'Electronics', price: 59 },
 ];
 
+type SortKey = 'name' | 'price';
+
 export function DataTableElement() {
-  const [rows, setRows] = useState<Row[]>(INITIAL_ROWS);
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const [sortKey, setSortKey] = useState<SortKey>('name');
+  const [ascending, setAscending] = useState(true);
 
-  const addRow = (): void => {
-    if (!name || !email) return;
-    setRows((current) => [...current, { id: current.length + 1, name, email }]);
-    setName('');
-    setEmail('');
-  };
+  const sorted = [...rows].sort((a, b) => {
+    const result = sortKey === 'price' ? a.price - b.price : a.name.localeCompare(b.name);
+    return ascending ? result : -result;
+  });
 
-  const deleteRow = (id: number): void => {
-    setRows((current) => current.filter((row) => row.id !== id));
+  const toggleSort = (key: SortKey) => {
+    if (sortKey === key) {
+      setAscending(!ascending);
+    } else {
+      setSortKey(key);
+      setAscending(true);
+    }
   };
 
   return (
-    <ElementBlock name="data-table" title="Data Table" output={`${rows.length} rows`}>
-      <div className="table-controls">
-        <input data-testid="ui-table-name" type="text" value={name} onChange={(event) => setName(event.target.value)} placeholder="Name" />
-        <input data-testid="ui-table-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Email" />
-        <button type="button" className="btn btn-primary" onClick={addRow}>Add Row</button>
-      </div>
+    <section className="ui-element-block">
+      <h3>Data table</h3>
       <table className="data-table">
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Action</th>
+            <th onClick={() => toggleSort('name')} style={{ cursor: 'pointer' }}>
+              Name {sortKey === 'name' ? (ascending ? '↑' : '↓') : ''}
+            </th>
+            <th>Category</th>
+            <th onClick={() => toggleSort('price')} style={{ cursor: 'pointer' }}>
+              Price {sortKey === 'price' ? (ascending ? '↑' : '↓') : ''}
+            </th>
           </tr>
         </thead>
         <tbody>
-          {rows.map((row) => (
+          {sorted.map((row) => (
             <tr key={row.id}>
               <td>{row.name}</td>
-              <td>{row.email}</td>
-              <td>
-                <button type="button" data-testid={`ui-table-delete-${row.id}`} onClick={() => deleteRow(row.id)}>Delete</button>
-              </td>
+              <td>{row.category}</td>
+              <td>${row.price}</td>
             </tr>
           ))}
         </tbody>
       </table>
-    </ElementBlock>
+    </section>
   );
 }

@@ -1,20 +1,17 @@
 import { useState } from 'react';
-import { ElementBlock } from './ElementBlock';
 
 export function ClickCounterButton() {
   const [count, setCount] = useState(0);
 
   return (
-    <ElementBlock name="click-button" title="Button" output={`Clicked ${count} times`}>
-      <button
-        type="button"
-        id="ui-click-button"
-        data-testid="ui-click-button"
-        className="btn btn-primary"
-        onClick={() => setCount((current) => current + 1)}
-      >
-        Click Me
-      </button>
-    </ElementBlock>
+    <section className="ui-element-block">
+      <h3>Click counter button</h3>
+      <div className="ui-element-controls">
+        <button type="button" className="btn btn-primary" onClick={() => setCount(count + 1)}>
+          Click me
+        </button>
+      </div>
+      <p className="output-box">Clicked {count} time{count === 1 ? '' : 's'}</p>
+    </section>
   );
 }

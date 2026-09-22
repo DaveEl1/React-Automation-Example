@@ -1,19 +1,23 @@
 import { useState } from 'react';
-import { ElementBlock } from './ElementBlock';
 
 export function PasswordInputElement() {
   const [value, setValue] = useState('');
+  const [visible, setVisible] = useState(false);
 
   return (
-    <ElementBlock name="password-input" title="Password Input" output={value ? `••••• (${value.length} characters)` : 'No password entered'}>
-      <input
-        id="ui-password-input"
-        data-testid="ui-password-input"
-        type="password"
-        value={value}
-        onChange={(event) => setValue(event.target.value)}
-        placeholder="Enter password"
-      />
-    </ElementBlock>
+    <section className="ui-element-block">
+      <h3>Password input</h3>
+      <div className="ui-element-controls">
+        <input
+          type={visible ? 'text' : 'password'}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          placeholder="Enter a password"
+        />
+        <button type="button" className="btn btn-secondary" onClick={() => setVisible(!visible)}>
+          {visible ? 'Hide' : 'Show'}
+        </button>
+      </div>
+    </section>
   );
 }

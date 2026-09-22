@@ -1,17 +1,25 @@
-import { useState } from 'react';
-import { ElementBlock } from './ElementBlock';
+import { useEffect, useState } from 'react';
 
 export function ProgressBarElement() {
   const [progress, setProgress] = useState(0);
+  const running = progress > 0 && progress < 100;
+
+  useEffect(() => {
+    if (!running) return;
+    const timer = setInterval(() => setProgress((p) => Math.min(p + 5, 100)), 200);
+    return () => clearInterval(timer);
+  }, [running]);
 
   return (
-    <ElementBlock name="progress-bar" title="Progress Bar" output={`${progress}%`}>
-      <div className="progress-track">
-        <div className="progress-fill" style={{ width: `${progress}%` }}></div>
+    <section className="ui-element-block">
+      <h3>Progress bar</h3>
+      <div className="progress-track" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
+        <div className="progress-fill" style={{ width: `${progress}%` }} />
       </div>
-      <button type="button" data-testid="ui-progress-increase" onClick={() => setProgress((current) => Math.min(100, current + 25))}>
-        Increase
+      <p>{progress}%</p>
+      <button type="button" className="btn btn-primary" disabled={running} onClick={() => setProgress(5)}>
+        {progress === 100 ? 'Restart' : 'Start'}
       </button>
-    </ElementBlock>
+    </section>
   );
 }

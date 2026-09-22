@@ -1,23 +1,24 @@
 import { useState } from 'react';
-import { ElementBlock } from './ElementBlock';
 
-const PRODUCTS = ['Laptop', 'Phone', 'Tablet', 'Monitor', 'Keyboard'];
+const items = ['Apple', 'Apricot', 'Avocado', 'Banana', 'Blueberry', 'Cherry', 'Grape'];
 
 export function SearchInputElement() {
   const [query, setQuery] = useState('');
-
-  const results = query ? PRODUCTS.filter((product) => product.toLowerCase().includes(query.toLowerCase())) : [];
+  const results = query ? items.filter((item) => item.toLowerCase().includes(query.toLowerCase())) : [];
 
   return (
-    <ElementBlock name="search-input" title="Search Input" output={results.length > 0 ? `Results: ${results.join(', ')}` : 'Type to search'}>
-      <input
-        id="ui-search-input"
-        data-testid="ui-search-input"
-        type="text"
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-        placeholder="Search products..."
-      />
-    </ElementBlock>
+    <section className="ui-element-block">
+      <h3>Search input</h3>
+      <div className="ui-element-controls">
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search fruits..." />
+      </div>
+      {results.length > 0 && (
+        <ul className="output-box list-output">
+          {results.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }

@@ -1,22 +1,24 @@
 import { useState } from 'react';
-import { ElementBlock } from './ElementBlock';
 
 export function TooltipElement() {
-  const [show, setShow] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   return (
-    <ElementBlock name="tooltip" title="Tooltip" output={show ? 'Tooltip visible' : 'Hover over the button'}>
-      <button
-        type="button"
-        data-testid="ui-tooltip-button"
-        onMouseEnter={() => setShow(true)}
-        onMouseLeave={() => setShow(false)}
-      >
-        Hover Me
-      </button>
-      {show && (
-        <span className="tooltip">This is a tooltip</span>
-      )}
-    </ElementBlock>
+    <section className="ui-element-block">
+      <h3>Tooltip</h3>
+      <div className="tooltip-wrapper">
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onMouseEnter={() => setVisible(true)}
+          onMouseLeave={() => setVisible(false)}
+          onFocus={() => setVisible(true)}
+          onBlur={() => setVisible(false)}
+        >
+          Hover me
+        </button>
+        {visible && <span className="tooltip">This is a tooltip</span>}
+      </div>
+    </section>
   );
 }

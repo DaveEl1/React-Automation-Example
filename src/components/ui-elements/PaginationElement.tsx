@@ -1,27 +1,27 @@
 import { useState } from 'react';
-import { ElementBlock } from './ElementBlock';
 
-const ITEMS = ['Item 1', 'Item 2', 'Item 3', 'Item 4', 'Item 5', 'Item 6'];
-const PAGE_SIZE = 2;
+const totalPages = 7;
 
 export function PaginationElement() {
   const [page, setPage] = useState(1);
-  const totalPages = Math.ceil(ITEMS.length / PAGE_SIZE);
-  const pageItems = ITEMS.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
-    <ElementBlock name="pagination" title="Pagination" output={`Page ${page} of ${totalPages}: ${pageItems.join(', ')}`}>
-      {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => (
-        <button
-          key={pageNumber}
-          type="button"
-          data-testid={`ui-page-${pageNumber}`}
-          className={pageNumber === page ? 'btn btn-primary' : 'btn'}
-          onClick={() => setPage(pageNumber)}
-        >
-          {pageNumber}
+    <section className="ui-element-block">
+      <h3>Pagination</h3>
+      <nav className="pagination" aria-label="Pagination">
+        <button type="button" disabled={page === 1} onClick={() => setPage(page - 1)}>
+          Previous
         </button>
-      ))}
-    </ElementBlock>
+        {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+          <button key={n} type="button" className={n === page ? 'active' : ''} onClick={() => setPage(n)}>
+            {n}
+          </button>
+        ))}
+        <button type="button" disabled={page === totalPages} onClick={() => setPage(page + 1)}>
+          Next
+        </button>
+      </nav>
+      <p className="output-box">Page {page} of {totalPages}</p>
+    </section>
   );
 }

@@ -1,32 +1,27 @@
 import { useState } from 'react';
-import type { ChangeEvent } from 'react';
-import { ElementBlock } from './ElementBlock';
 
-const OPTIONS = ['Option A', 'Option B', 'Option C', 'Option D'];
+const options = ['Accounting', 'Engineering', 'Marketing', 'Sales', 'Support'];
 
 export function MultiSelectDropdown() {
   const [selected, setSelected] = useState<string[]>([]);
 
-  const handleChange = (event: ChangeEvent<HTMLSelectElement>): void => {
-    setSelected(Array.from(event.target.selectedOptions).map((option) => option.value));
-  };
-
   return (
-    <ElementBlock name="multi-dropdown" title="Dropdown (Multi-Select)" output={selected.join(', ') || 'No options selected'}>
-      <select
-        id="multiDropdown"
-        data-testid="ui-multi-dropdown"
-        multiple
-        size={4}
-        value={selected}
-        onChange={handleChange}
-      >
-        {OPTIONS.map((option) => (
-          <option key={option} value={option}>
-            {option}
-          </option>
-        ))}
-      </select>
-    </ElementBlock>
+    <section className="ui-element-block">
+      <h3>Multi select dropdown</h3>
+      <div className="ui-element-controls">
+        <select
+          multiple
+          value={selected}
+          onChange={(e) => setSelected(Array.from(e.target.selectedOptions, (o) => o.value))}
+        >
+          {options.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+      </div>
+      <p className="output-box">{selected.length ? `Selected: ${selected.join(', ')}` : 'Nothing selected'}</p>
+    </section>
   );
 }
