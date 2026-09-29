@@ -30,7 +30,7 @@ export function HomePage({ onNavigateToProducts }: HomePageProps) {
           A small React + TypeScript example showing the CRUD operations a typical business site relies on, backed by a mock API with simulated latency and failures.
         </p>
         <div className="cta-row">
-          <button type="button" className="btn btn-primary" onClick={onNavigateToProducts}>
+          <button type="button" data-testid="home-browse-products" className="btn btn-primary" onClick={onNavigateToProducts}>
             Open product manager
           </button>
         </div>

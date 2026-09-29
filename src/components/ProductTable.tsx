@@ -11,11 +11,11 @@ interface ProductTableProps {
 
 export function ProductTable({ products, isBusy, onEditProduct, onRequestDelete }: ProductTableProps) {
   if (products.length === 0) {
-    return <p className="empty-state">No products yet. Add your first product to get started.</p>;
+    return <p data-testid="products-empty" className="empty-state">No products yet. Add your first product to get started.</p>;
   }
 
   return (
-    <table className="product-table">
+    <table data-testid="product-table" className="product-table">
       <thead>
         <tr>
           <th>Name</th>
@@ -35,10 +35,10 @@ export function ProductTable({ products, isBusy, onEditProduct, onRequestDelete 
             <td>{priceFormatter.format(product.price)}</td>
             <td>{product.stock === 0 ? 'Out of stock' : product.stock}</td>
             <td className="row-actions">
-              <button type="button" className="btn btn-secondary" disabled={isBusy} onClick={() => onEditProduct(product)}>
+              <button type="button" data-testid={`edit-product-${product.id}`} className="btn btn-secondary" disabled={isBusy} onClick={() => onEditProduct(product)}>
                 Edit
               </button>
-              <button type="button" className="btn btn-danger" disabled={isBusy} onClick={() => onRequestDelete(product)}>
+              <button type="button" data-testid={`delete-product-${product.id}`} className="btn btn-danger" disabled={isBusy} onClick={() => onRequestDelete(product)}>
                 Delete
               </button>
             </td>

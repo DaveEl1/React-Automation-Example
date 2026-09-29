@@ -43,6 +43,7 @@ export function SearchFilterForm() {
             <label htmlFor="search-query">Search</label>
             <input
               id="search-query"
+              data-testid="search-query"
               type="text"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -53,6 +54,7 @@ export function SearchFilterForm() {
             <label htmlFor="search-category">Category</label>
             <select
               id="search-category"
+              data-testid="search-category"
               value={category}
               onChange={(event) => setCategory(event.target.value)}
             >
@@ -67,6 +69,7 @@ export function SearchFilterForm() {
             <label htmlFor="search-min-price">Min price ($)</label>
             <input
               id="search-min-price"
+              data-testid="search-min-price"
               type="number"
               min="0"
               value={minPrice}
@@ -78,6 +81,7 @@ export function SearchFilterForm() {
             <label htmlFor="search-max-price">Max price ($)</label>
             <input
               id="search-max-price"
+              data-testid="search-max-price"
               type="number"
               min="0"
               value={maxPrice}
@@ -89,6 +93,7 @@ export function SearchFilterForm() {
         <label className="checkbox-label">
           <input
             id="search-instock"
+            data-testid="search-in-stock"
             type="checkbox"
             checked={inStockOnly}
             onChange={(event) => setInStockOnly(event.target.checked)}
@@ -96,11 +101,11 @@ export function SearchFilterForm() {
           In stock only
         </label>
         <div className="form-actions">
-          <button type="submit" className="btn-primary">Apply filters</button>
+          <button type="submit" data-testid="apply-filters-button" className="btn-primary">Apply filters</button>
         </div>
       </form>
       {result && (
-        <div className={`output-box ${result.kind}`} role="status">
+        <div data-testid="search-result" className={`output-box ${result.kind}`} role="status">
           {result.message}
         </div>
       )}

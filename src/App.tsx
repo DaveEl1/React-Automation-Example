@@ -91,13 +91,14 @@ export default function App() {
     <div className="app-shell">
       <header className="site-header">
         <div className="site-header-inner">
-          <button type="button" className="brand" onClick={() => setView('home')}>
+          <button type="button" data-testid="site-brand" className="brand" onClick={() => setView('home')}>
             <span className="brand-mark" aria-hidden="true"></span>
             Reach Catalog
           </button>
           <nav className="site-nav">
             <button
               type="button"
+              data-testid="nav-home"
               className={view === 'home' ? 'nav-link active' : 'nav-link'}
               onClick={() => setView('home')}
             >
@@ -105,6 +106,7 @@ export default function App() {
             </button>
             <button
               type="button"
+              data-testid="nav-products"
               className={view === 'products' ? 'nav-link active' : 'nav-link'}
               onClick={() => setView('products')}
             >
@@ -112,6 +114,7 @@ export default function App() {
             </button>
             <button
               type="button"
+              data-testid="nav-forms"
               className={view === 'forms' ? 'nav-link active' : 'nav-link'}
               onClick={() => setView('forms')}
             >
@@ -119,6 +122,7 @@ export default function App() {
             </button>
             <button
               type="button"
+              data-testid="nav-ui-elements"
               className={view === 'ui-elements' ? 'nav-link active' : 'nav-link'}
               onClick={() => setView('ui-elements')}
             >
@@ -147,6 +151,7 @@ export default function App() {
             <label className="error-toggle">
               <input
                 type="checkbox"
+                data-testid="simulate-errors-toggle"
                 checked={simulateErrors}
                 onChange={(event) => setSimulateErrors(event.target.checked)}
               />

@@ -7,7 +7,7 @@ interface StatusBannerProps {
 export function StatusBanner({ kind, message, onRetry }: StatusBannerProps) {
   if (kind === 'loading') {
     return (
-      <div className="banner banner-loading" role="status">
+      <div data-testid="products-status-loading" className="banner banner-loading" role="status">
         <span className="spinner" aria-hidden="true"></span>
         Loading products…
       </div>
@@ -15,10 +15,10 @@ export function StatusBanner({ kind, message, onRetry }: StatusBannerProps) {
   }
 
   return (
-    <div className="banner banner-error" role="alert">
+    <div data-testid="products-status-error" className="banner banner-error" role="alert">
       <span>{message ?? 'Something went wrong.'}</span>
       {onRetry && (
-        <button type="button" className="btn btn-secondary" onClick={onRetry}>
+        <button type="button" data-testid="retry-load-products" className="btn btn-secondary" onClick={onRetry}>
           Try again
         </button>
       )}
