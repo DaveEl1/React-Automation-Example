@@ -37,12 +37,13 @@ export function RegistrationForm() {
     <section className="ui-element-block">
       <h3>Create an account</h3>
       <p className="hint">All fields are required and validated on submit.</p>
-      <form onSubmit={handleSubmit} noValidate>
+      <form data-testid="registration-form" onSubmit={handleSubmit} noValidate>
         <div className="form-grid">
           <div className="field field-wide">
             <label htmlFor="reg-name">Full name</label>
             <input
               id="reg-name"
+              data-testid="reg-name"
               type="text"
               value={fullName}
               onChange={(event) => setFullName(event.target.value)}
@@ -53,6 +54,7 @@ export function RegistrationForm() {
             <label htmlFor="reg-email">Email</label>
             <input
               id="reg-email"
+              data-testid="reg-email"
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
@@ -63,6 +65,7 @@ export function RegistrationForm() {
             <label htmlFor="reg-password">Password</label>
             <input
               id="reg-password"
+              data-testid="reg-password"
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
@@ -73,6 +76,7 @@ export function RegistrationForm() {
             <label htmlFor="reg-confirm">Confirm password</label>
             <input
               id="reg-confirm"
+              data-testid="reg-confirm"
               type="password"
               value={confirmPassword}
               onChange={(event) => setConfirmPassword(event.target.value)}
@@ -81,11 +85,11 @@ export function RegistrationForm() {
           </div>
         </div>
         <div className="form-actions">
-          <button type="submit" className="btn-primary">Create account</button>
+          <button type="submit" data-testid="create-account-button" className="btn-primary">Create account</button>
         </div>
       </form>
       {result && (
-        <div className={`output-box ${result.kind}`} role="status">
+        <div data-testid="registration-result" className={`output-box ${result.kind}`} role="status">
           {result.message}
         </div>
       )}

@@ -9,7 +9,7 @@ export function SelectDropdownElement() {
     <section className="ui-element-block">
       <h3>Select dropdown</h3>
       <div className="ui-element-controls">
-        <select value={selected} onChange={(e) => setSelected(e.target.value)}>
+        <select data-testid="ui-select-dropdown" value={selected} onChange={(e) => setSelected(e.target.value)}>
           <option value="">Choose a country...</option>
           {options.map((option) => (
             <option key={option} value={option}>
@@ -18,7 +18,9 @@ export function SelectDropdownElement() {
           ))}
         </select>
       </div>
-      <p className="output-box">{selected ? `Selected: ${selected}` : 'Nothing selected'}</p>
+      <p data-testid="ui-select-dropdown-output" className="output-box">
+        {selected ? `Selected: ${selected}` : 'Nothing selected'}
+      </p>
     </section>
   );
 }

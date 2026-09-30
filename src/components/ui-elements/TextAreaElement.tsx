@@ -7,9 +7,9 @@ export function TextAreaElement() {
     <section className="ui-element-block">
       <h3>Text area</h3>
       <div className="ui-element-controls">
-        <textarea rows={4} value={value} onChange={(e) => setValue(e.target.value)} placeholder="Write a message..." />
+        <textarea data-testid="ui-text-area" rows={4} value={value} onChange={(e) => setValue(e.target.value)} placeholder="Write a message..." />
       </div>
-      <p className="output-box">{value.length} characters</p>
+      <p data-testid="ui-text-area-output" className="output-box">{value.length} characters</p>
     </section>
   );
 }

@@ -36,18 +36,18 @@ export function DataTableElement() {
       <table className="data-table">
         <thead>
           <tr>
-            <th onClick={() => toggleSort('name')} style={{ cursor: 'pointer' }}>
+            <th data-testid="ui-data-table-sort-name" onClick={() => toggleSort('name')} style={{ cursor: 'pointer' }}>
               Name {sortKey === 'name' ? (ascending ? '↑' : '↓') : ''}
             </th>
             <th>Category</th>
-            <th onClick={() => toggleSort('price')} style={{ cursor: 'pointer' }}>
+            <th data-testid="ui-data-table-sort-price" onClick={() => toggleSort('price')} style={{ cursor: 'pointer' }}>
               Price {sortKey === 'price' ? (ascending ? '↑' : '↓') : ''}
             </th>
           </tr>
         </thead>
         <tbody>
           {sorted.map((row) => (
-            <tr key={row.id}>
+            <tr key={row.id} data-testid={`ui-data-table-row-${row.id}`}>
               <td>{row.name}</td>
               <td>{row.category}</td>
               <td>${row.price}</td>

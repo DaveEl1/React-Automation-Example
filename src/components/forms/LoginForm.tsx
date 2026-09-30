@@ -41,6 +41,7 @@ export function LoginForm() {
             <label htmlFor="login-email">Email</label>
             <input
               id="login-email"
+              data-testid="ui-text-field"
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
@@ -51,6 +52,7 @@ export function LoginForm() {
             <label htmlFor="login-password">Password</label>
             <input
               id="login-password"
+              data-testid="ui-text-field"
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
@@ -61,6 +63,7 @@ export function LoginForm() {
         <label className="checkbox-label">
           <input
             id="login-remember"
+            data-testid="ui-checkbox"
             type="checkbox"
             checked={rememberMe}
             onChange={(event) => setRememberMe(event.target.checked)}
@@ -68,11 +71,11 @@ export function LoginForm() {
           Remember me on this device
         </label>
         <div className="form-actions">
-          <button type="submit" className="btn-primary">Sign in</button>
+          <button type="submit" data-testid="ui-button" className="btn-primary">Sign in</button>
         </div>
       </form>
       {result && (
-        <div className={`output-box ${result.kind}`} role="status">
+        <div data-testid="ui-alert" className={`output-box ${result.kind}`} role="status">
           {result.message}
         </div>
       )}

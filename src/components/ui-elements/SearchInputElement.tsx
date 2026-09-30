@@ -10,12 +10,12 @@ export function SearchInputElement() {
     <section className="ui-element-block">
       <h3>Search input</h3>
       <div className="ui-element-controls">
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search fruits..." />
+        <input data-testid="ui-search-input" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search fruits..." />
       </div>
       {results.length > 0 && (
-        <ul className="output-box list-output">
+        <ul data-testid="ui-search-results" className="output-box list-output">
           {results.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item} data-testid={`ui-search-result-${item.toLowerCase()}`}>{item}</li>
           ))}
         </ul>
       )}

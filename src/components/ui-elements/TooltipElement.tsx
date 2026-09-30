@@ -8,6 +8,7 @@ export function TooltipElement() {
       <h3>Tooltip</h3>
       <div className="tooltip-wrapper">
         <button
+          data-testid="ui-tooltip-trigger"
           type="button"
           className="btn btn-secondary"
           onMouseEnter={() => setVisible(true)}

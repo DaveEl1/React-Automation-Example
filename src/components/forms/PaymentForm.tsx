@@ -47,6 +47,7 @@ export function PaymentForm() {
             <label htmlFor="pay-cardholder">Cardholder name</label>
             <input
               id="pay-cardholder"
+              data-testid="ui-text-field"
               type="text"
               value={cardholder}
               onChange={(event) => setCardholder(event.target.value)}
@@ -57,6 +58,7 @@ export function PaymentForm() {
             <label htmlFor="pay-card-number">Card number</label>
             <input
               id="pay-card-number"
+              data-testid="ui-text-field"
               type="text"
               inputMode="numeric"
               value={cardNumber}
@@ -68,6 +70,7 @@ export function PaymentForm() {
             <label htmlFor="pay-expiry">Expiry (MM/YY)</label>
             <input
               id="pay-expiry"
+              data-testid="ui-text-field"
               type="text"
               value={expiry}
               onChange={(event) => setExpiry(event.target.value)}
@@ -78,6 +81,7 @@ export function PaymentForm() {
             <label htmlFor="pay-cvc">CVC</label>
             <input
               id="pay-cvc"
+              data-testid="ui-text-field"
               type="text"
               inputMode="numeric"
               value={cvc}
@@ -87,11 +91,11 @@ export function PaymentForm() {
           </div>
         </div>
         <div className="form-actions">
-          <button type="submit" className="btn-primary">Pay $49.00</button>
+          <button type="submit" data-testid="ui-button" className="btn-primary">Pay $49.00</button>
         </div>
       </form>
       {result && (
-        <div className={`output-box ${result.kind}`} role="status">
+        <div data-testid="ui-alert" className={`output-box ${result.kind}`} role="status">
           {result.message}
         </div>
       )}

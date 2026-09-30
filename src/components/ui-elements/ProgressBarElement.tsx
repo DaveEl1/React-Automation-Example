@@ -13,11 +13,11 @@ export function ProgressBarElement() {
   return (
     <section className="ui-element-block">
       <h3>Progress bar</h3>
-      <div className="progress-track" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
+      <div data-testid="ui-progress-bar" className="progress-track" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
         <div className="progress-fill" style={{ width: `${progress}%` }} />
       </div>
-      <p>{progress}%</p>
-      <button type="button" className="btn btn-primary" disabled={running} onClick={() => setProgress(5)}>
+      <p data-testid="ui-progress-value">{progress}%</p>
+      <button data-testid="ui-progress-start-button" type="button" className="btn btn-primary" disabled={running} onClick={() => setProgress(5)}>
         {progress === 100 ? 'Restart' : 'Start'}
       </button>
     </section>

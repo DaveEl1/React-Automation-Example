@@ -13,6 +13,7 @@ export function RadioGroupElement() {
         {options.map((option) => (
           <label key={option} className="checkbox-label">
             <input
+              data-testid={`ui-radio-${option.toLowerCase()}`}
               type="radio"
               name="billing-period"
               value={option}
@@ -23,7 +24,7 @@ export function RadioGroupElement() {
           </label>
         ))}
       </fieldset>
-      <p className="output-box">Selected: {selected}</p>
+      <p data-testid="ui-radio-group-output" className="output-box">Selected: {selected}</p>
     </section>
   );
 }

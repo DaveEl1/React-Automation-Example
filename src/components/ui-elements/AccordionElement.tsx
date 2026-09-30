@@ -14,10 +14,14 @@ export function AccordionElement() {
       <h3>Accordion</h3>
       {items.map((item, index) => (
         <div key={item.title} className="accordion-item">
-          <button type="button" onClick={() => setOpenIndex(openIndex === index ? null : index)}>
+          <button data-testid={`ui-accordion-header-${index}`} type="button" aria-expanded={openIndex === index} onClick={() => setOpenIndex(openIndex === index ? null : index)}>
             {item.title}
           </button>
-          {openIndex === index && <div className="accordion-content">{item.content}</div>}
+          {openIndex === index && (
+            <div data-testid={`ui-accordion-content-${index}`} className="accordion-content">
+              {item.content}
+            </div>
+          )}
         </div>
       ))}
     </section>

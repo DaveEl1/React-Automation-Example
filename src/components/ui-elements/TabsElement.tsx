@@ -18,6 +18,7 @@ export function TabsElement() {
             key={tab.id}
             type="button"
             role="tab"
+            data-testid={`ui-tab-${tab.id}`}
             aria-selected={active === tab.id}
             className={active === tab.id ? 'active' : ''}
             onClick={() => setActive(tab.id)}
@@ -26,7 +27,7 @@ export function TabsElement() {
           </button>
         ))}
       </div>
-      <p className="output-box">{tabs.find((t) => t.id === active)?.content}</p>
+      <p data-testid="ui-tabs-output" className="output-box">{tabs.find((t) => t.id === active)?.content}</p>
     </section>
   );
 }

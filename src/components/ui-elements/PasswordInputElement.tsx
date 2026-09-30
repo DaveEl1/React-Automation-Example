@@ -9,12 +9,13 @@ export function PasswordInputElement() {
       <h3>Password input</h3>
       <div className="ui-element-controls">
         <input
+          data-testid="ui-password-input"
           type={visible ? 'text' : 'password'}
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="Enter a password"
         />
-        <button type="button" className="btn btn-secondary" onClick={() => setVisible(!visible)}>
+        <button data-testid="ui-password-toggle-visibility" type="button" className="btn btn-secondary" onClick={() => setVisible(!visible)}>
           {visible ? 'Hide' : 'Show'}
         </button>
       </div>

@@ -13,11 +13,18 @@ export function MultiCheckboxesElement() {
       <h3>Multi checkboxes</h3>
       {options.map((option) => (
         <label key={option} className="checkbox-label">
-          <input type="checkbox" checked={checked.includes(option)} onChange={() => toggle(option)} />
+          <input
+            data-testid={`ui-multi-checkbox-${option.toLowerCase().replace(/\s+/g, '-')}`}
+            type="checkbox"
+            checked={checked.includes(option)}
+            onChange={() => toggle(option)}
+          />
           {option}
         </label>
       ))}
-      <p className="output-box">{checked.length ? `Selected: ${checked.join(', ')}` : 'Nothing selected'}</p>
+      <p data-testid="ui-multi-checkboxes-output" className="output-box">
+        {checked.length ? `Selected: ${checked.join(', ')}` : 'Nothing selected'}
+      </p>
     </section>
   );
 }

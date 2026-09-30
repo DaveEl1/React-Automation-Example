@@ -9,6 +9,7 @@ export function SwitchToggleElement() {
       <label className="switch-label">
         <span>Notifications enabled</span>
         <button
+          data-testid="ui-switch-toggle"
           type="button"
           role="switch"
           aria-checked={enabled}
@@ -18,7 +19,7 @@ export function SwitchToggleElement() {
           <span className="switch-thumb" />
         </button>
       </label>
-      <p className="output-box">{enabled ? 'On' : 'Off'}</p>
+      <p data-testid="ui-switch-output" className="output-box">{enabled ? 'On' : 'Off'}</p>
     </section>
   );
 }

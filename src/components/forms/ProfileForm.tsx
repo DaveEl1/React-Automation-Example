@@ -31,12 +31,13 @@ export function ProfileForm() {
     <section className="ui-element-block">
       <h3>Public profile</h3>
       <p className="hint">This information is visible to other members.</p>
-      <form onSubmit={handleSubmit} noValidate>
+      <form data-testid="profile-form" onSubmit={handleSubmit} noValidate>
         <div className="form-grid">
           <div className="field">
             <label htmlFor="profile-first-name">First name</label>
             <input
               id="profile-first-name"
+              data-testid="profile-first-name"
               type="text"
               value={firstName}
               onChange={(event) => setFirstName(event.target.value)}
@@ -47,6 +48,7 @@ export function ProfileForm() {
             <label htmlFor="profile-last-name">Last name</label>
             <input
               id="profile-last-name"
+              data-testid="profile-last-name"
               type="text"
               value={lastName}
               onChange={(event) => setLastName(event.target.value)}
@@ -57,6 +59,7 @@ export function ProfileForm() {
             <label htmlFor="profile-bio">Bio (optional)</label>
             <textarea
               id="profile-bio"
+              data-testid="profile-bio"
               rows={3}
               value={bio}
               onChange={(event) => setBio(event.target.value)}
@@ -65,11 +68,11 @@ export function ProfileForm() {
           </div>
         </div>
         <div className="form-actions">
-          <button type="submit" className="btn-primary">Update profile</button>
+          <button type="submit" data-testid="update-profile-button" className="btn-primary">Update profile</button>
         </div>
       </form>
       {result && (
-        <div className={`output-box ${result.kind}`} role="status">
+        <div data-testid="profile-result" className={`output-box ${result.kind}`} role="status">
           {result.message}
         </div>
       )}

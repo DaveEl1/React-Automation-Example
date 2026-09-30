@@ -7,9 +7,9 @@ export function DateInputElement() {
     <section className="ui-element-block">
       <h3>Date input</h3>
       <div className="ui-element-controls">
-        <input type="date" value={value} onChange={(e) => setValue(e.target.value)} />
+        <input data-testid="ui-date-input" type="date" value={value} onChange={(e) => setValue(e.target.value)} />
       </div>
-      <p className="output-box">{value ? `Selected date: ${value}` : 'No date selected'}</p>
+      <p data-testid="ui-date-output" className="output-box">{value ? `Selected date: ${value}` : 'No date selected'}</p>
     </section>
   );
 }

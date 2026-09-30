@@ -10,6 +10,7 @@ export function MultiSelectDropdown() {
       <h3>Multi select dropdown</h3>
       <div className="ui-element-controls">
         <select
+          data-testid="ui-multi-select-dropdown"
           multiple
           value={selected}
           onChange={(e) => setSelected(Array.from(e.target.selectedOptions, (o) => o.value))}
@@ -21,7 +22,9 @@ export function MultiSelectDropdown() {
           ))}
         </select>
       </div>
-      <p className="output-box">{selected.length ? `Selected: ${selected.join(', ')}` : 'Nothing selected'}</p>
+      <p data-testid="ui-multi-select-dropdown-output" className="output-box">
+        {selected.length ? `Selected: ${selected.join(', ')}` : 'Nothing selected'}
+      </p>
     </section>
   );
 }

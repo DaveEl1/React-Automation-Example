@@ -44,10 +44,10 @@ export function SubscriptionForm() {
     <section className="ui-element-block">
       <h3>Choose a plan</h3>
       <p className="hint">Pick a plan and billing cycle, then confirm with your email.</p>
-      <form onSubmit={handleSubmit} noValidate>
+      <form data-testid="subscription-form" onSubmit={handleSubmit} noValidate>
         <div className="field field-wide" style={{ marginBottom: '12px' }}>
           <label id="sub-plan-label">Plan</label>
-          <div className="radio-group" role="radiogroup" aria-labelledby="sub-plan-label">
+          <div className="radio-group" role="radiogroup" aria-labelledby="sub-plan-label" data-testid="subscription-plan-group">
             {PLANS.map((entry) => (
               <label key={entry.id} className="checkbox-label">
                 <input
@@ -56,6 +56,7 @@ export function SubscriptionForm() {
                   value={entry.id}
                   checked={plan === entry.id}
                   onChange={() => setPlan(entry.id)}
+                  data-testid={`subscription-plan-${entry.id}`}
                 />
                 {entry.label} — ${entry.price}/mo
               </label>
@@ -64,7 +65,7 @@ export function SubscriptionForm() {
         </div>
         <div className="field field-wide" style={{ marginBottom: '12px' }}>
           <label id="sub-cycle-label">Billing cycle</label>
-          <div className="radio-group" role="radiogroup" aria-labelledby="sub-cycle-label">
+          <div className="radio-group" role="radiogroup" aria-labelledby="sub-cycle-label" data-testid="subscription-cycle-group">
             {CYCLES.map((entry) => (
               <label key={entry.id} className="checkbox-label">
                 <input
@@ -73,6 +74,7 @@ export function SubscriptionForm() {
                   value={entry.id}
                   checked={cycle === entry.id}
                   onChange={() => setCycle(entry.id)}
+                  data-testid={`subscription-cycle-${entry.id}`}
                 />
                 {entry.label}
               </label>
@@ -83,6 +85,7 @@ export function SubscriptionForm() {
           <label htmlFor="sub-email">Email</label>
           <input
             id="sub-email"
+            data-testid="subscription-email"
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
@@ -90,11 +93,11 @@ export function SubscriptionForm() {
           />
         </div>
         <div className="form-actions">
-          <button type="submit" className="btn-primary">Subscribe</button>
+          <button type="submit" data-testid="subscribe-button" className="btn-primary">Subscribe</button>
         </div>
       </form>
       {result && (
-        <div className={`output-box ${result.kind}`} role="status">
+        <div data-testid="subscription-result" className={`output-box ${result.kind}`} role="status">
           {result.message}
         </div>
       )}

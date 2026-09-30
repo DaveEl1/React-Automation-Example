@@ -41,6 +41,7 @@ export function ContactForm() {
             <label htmlFor="contact-name">Name</label>
             <input
               id="contact-name"
+              data-testid="ui-text-field"
               type="text"
               value={name}
               onChange={(event) => setName(event.target.value)}
@@ -51,6 +52,7 @@ export function ContactForm() {
             <label htmlFor="contact-email">Email</label>
             <input
               id="contact-email"
+              data-testid="ui-text-field"
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
@@ -61,6 +63,7 @@ export function ContactForm() {
             <label htmlFor="contact-subject">Subject</label>
             <select
               id="contact-subject"
+              data-testid="ui-select"
               value={subject}
               onChange={(event) => setSubject(event.target.value)}
             >
@@ -75,6 +78,7 @@ export function ContactForm() {
             <label htmlFor="contact-message">Message</label>
             <textarea
               id="contact-message"
+              data-testid="ui-textarea"
               rows={4}
               value={message}
               onChange={(event) => setMessage(event.target.value)}
@@ -83,11 +87,11 @@ export function ContactForm() {
           </div>
         </div>
         <div className="form-actions">
-          <button type="submit" className="btn-primary">Send message</button>
+          <button type="submit" data-testid="ui-button" className="btn-primary">Send message</button>
         </div>
       </form>
       {result && (
-        <div className={`output-box ${result.kind}`} role="status">
+        <div data-testid="ui-alert" className={`output-box ${result.kind}`} role="status">
           {result.message}
         </div>
       )}

@@ -46,6 +46,7 @@ export function CheckoutForm() {
             <label htmlFor="checkout-name">Full name</label>
             <input
               id="checkout-name"
+              data-testid="ui-text-field"
               type="text"
               value={fullName}
               onChange={(event) => setFullName(event.target.value)}
@@ -56,6 +57,7 @@ export function CheckoutForm() {
             <label htmlFor="checkout-address">Street address</label>
             <input
               id="checkout-address"
+              data-testid="ui-text-field"
               type="text"
               value={address}
               onChange={(event) => setAddress(event.target.value)}
@@ -66,6 +68,7 @@ export function CheckoutForm() {
             <label htmlFor="checkout-city">City</label>
             <input
               id="checkout-city"
+              data-testid="ui-text-field"
               type="text"
               value={city}
               onChange={(event) => setCity(event.target.value)}
@@ -76,6 +79,7 @@ export function CheckoutForm() {
             <label htmlFor="checkout-postal">Postal code</label>
             <input
               id="checkout-postal"
+              data-testid="ui-text-field"
               type="text"
               value={postalCode}
               onChange={(event) => setPostalCode(event.target.value)}
@@ -84,11 +88,11 @@ export function CheckoutForm() {
           </div>
         </div>
         <div className="form-actions">
-          <button type="submit" className="btn-primary">Place order</button>
+          <button type="submit" data-testid="ui-button" className="btn-primary">Place order</button>
         </div>
       </form>
       {result && (
-        <div className={`output-box ${result.kind}`} role="status">
+        <div data-testid="ui-alert" className={`output-box ${result.kind}`} role="status">
           {result.message}
         </div>
       )}

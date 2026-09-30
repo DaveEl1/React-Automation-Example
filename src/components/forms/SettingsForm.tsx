@@ -38,12 +38,13 @@ export function SettingsForm() {
     <section className="ui-element-block">
       <h3>Account settings</h3>
       <p className="hint">Update your username, theme and notification preferences.</p>
-      <form onSubmit={handleSubmit} noValidate>
+      <form data-testid="settings-form" onSubmit={handleSubmit} noValidate>
         <div className="form-grid">
           <div className="field">
             <label htmlFor="settings-username">Username</label>
             <input
               id="settings-username"
+              data-testid="settings-username"
               type="text"
               value={username}
               onChange={(event) => setUsername(event.target.value)}
@@ -54,6 +55,7 @@ export function SettingsForm() {
             <label htmlFor="settings-theme">Theme</label>
             <select
               id="settings-theme"
+              data-testid="settings-theme"
               value={theme}
               onChange={(event) => setTheme(event.target.value)}
             >
@@ -68,6 +70,7 @@ export function SettingsForm() {
         <label className="checkbox-label">
           <input
             id="settings-notif-email"
+            data-testid="settings-notif-email"
             type="checkbox"
             checked={emailNotifs}
             onChange={(event) => setEmailNotifs(event.target.checked)}
@@ -77,6 +80,7 @@ export function SettingsForm() {
         <label className="checkbox-label">
           <input
             id="settings-notif-sms"
+            data-testid="settings-notif-sms"
             type="checkbox"
             checked={smsNotifs}
             onChange={(event) => setSmsNotifs(event.target.checked)}
@@ -86,6 +90,7 @@ export function SettingsForm() {
         <label className="checkbox-label">
           <input
             id="settings-notif-push"
+            data-testid="settings-notif-push"
             type="checkbox"
             checked={pushNotifs}
             onChange={(event) => setPushNotifs(event.target.checked)}
@@ -93,11 +98,11 @@ export function SettingsForm() {
           Push notifications
         </label>
         <div className="form-actions">
-          <button type="submit" className="btn-primary">Save settings</button>
+          <button type="submit" data-testid="save-settings-button" className="btn-primary">Save settings</button>
         </div>
       </form>
       {result && (
-        <div className={`output-box ${result.kind}`} role="status">
+        <div data-testid="settings-result" className={`output-box ${result.kind}`} role="status">
           {result.message}
         </div>
       )}
