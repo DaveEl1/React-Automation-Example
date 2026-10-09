@@ -25,10 +25,13 @@ import { TooltipElement } from './ui-elements/TooltipElement';
 export function UiElementsPage() {
   return (
     <main className="page ui-elements-page">
-      <h1>UI Elements</h1>
-      <p>Interactive examples of common UI elements used in business applications.</p>
+      <header className="page-head">
+        <p className="eyebrow">Pattern library · 23 elements</p>
+        <h1>UI Elements</h1>
+        <p>Interactive examples of the interface elements this catalog is built from.</p>
+      </header>
 
-      <h2>Basic Elements</h2>
+      <h2 className="section-head">Basic elements</h2>
       <TextFieldElement />
       <TextAreaElement />
       <ClickCounterButton />
@@ -38,7 +41,7 @@ export function UiElementsPage() {
       <SingleSelectDropdown />
       <MultiSelectDropdown />
 
-      <h2>Interactive Elements</h2>
+      <h2 className="section-head">Interactive elements</h2>
       <ToggleSwitchElement />
       <SliderElement />
       <DateInputElement />
@@ -46,13 +49,13 @@ export function UiElementsPage() {
       <SearchInputElement />
       <PasswordInputElement />
 
-      <h2>Complex Components</h2>
+      <h2 className="section-head">Complex components</h2>
       <AccordionElement />
       <TabsElement />
       <DataTableElement />
       <PaginationElement />
 
-      <h2>Advanced Elements</h2>
+      <h2 className="section-head">Advanced elements</h2>
       <ProgressBarElement />
       <ToastNotificationElement />
       <ModalDialogElement />

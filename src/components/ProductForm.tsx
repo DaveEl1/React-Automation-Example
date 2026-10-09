@@ -77,34 +77,95 @@ export function ProductForm({
   return (
     <form data-testid="product-form" className="product-form" noValidate onSubmit={(event) => void handleSubmit(event)}>
       <h2>{title}</h2>
-      {submitError && <p className="form-error">{submitError}</p>}
+      {submitError && (
+        <p className="form-error" role="alert">
+          {submitError}
+        </p>
+      )}
       <div className="form-grid">
         <div className="field field-wide">
           <label htmlFor="product-name">Name</label>
-          <input id="product-name" data-testid="product-name" value={fields.name} onChange={(event) => updateField('name', event.target.value)} placeholder="Wireless Mouse" />
-          {fieldErrors.name && <p className="field-error">{fieldErrors.name}</p>}
+          <input
+            id="product-name"
+            data-testid="product-name"
+            value={fields.name}
+            aria-invalid={fieldErrors.name ? true : undefined}
+            aria-describedby={fieldErrors.name ? 'product-name-error' : undefined}
+            onChange={(event) => updateField('name', event.target.value)}
+            placeholder="Wireless Mouse"
+          />
+          {fieldErrors.name && (
+            <p id="product-name-error" className="field-error">
+              {fieldErrors.name}
+            </p>
+          )}
         </div>
         <div className="field">
           <label htmlFor="product-sku">SKU</label>
-          <input id="product-sku" data-testid="product-sku" value={fields.sku} onChange={(event) => updateField('sku', event.target.value)} placeholder="WM-001" />
-          {fieldErrors.sku && <p className="field-error">{fieldErrors.sku}</p>}
+          <input
+            id="product-sku"
+            data-testid="product-sku"
+            value={fields.sku}
+            aria-invalid={fieldErrors.sku ? true : undefined}
+            aria-describedby={fieldErrors.sku ? 'product-sku-error' : undefined}
+            onChange={(event) => updateField('sku', event.target.value)}
+            placeholder="WM-001"
+          />
+          {fieldErrors.sku && (
+            <p id="product-sku-error" className="field-error">
+              {fieldErrors.sku}
+            </p>
+          )}
         </div>
         <div className="field">
           <label htmlFor="product-category">Category</label>
-          <input id="product-category" data-testid="product-category" value={fields.category} onChange={(event) => updateField('category', event.target.value)} placeholder="General" />
+          <input
+            id="product-category"
+            data-testid="product-category"
+            value={fields.category}
+            onChange={(event) => updateField('category', event.target.value)}
+            placeholder="General"
+          />
         </div>
         <div className="field">
           <label htmlFor="product-price">Price (USD)</label>
           <input
             id="product-price"
             data-testid="product-price"
-            type="number" min="0" step="0.01" value={fields.price} onChange={(event) => updateField('price', event.target.value)} placeholder="24.99" />
-          {fieldErrors.price && <p className="field-error">{fieldErrors.price}</p>}
+            type="number"
+            min="0"
+            step="0.01"
+            value={fields.price}
+            aria-invalid={fieldErrors.price ? true : undefined}
+            aria-describedby={fieldErrors.price ? 'product-price-error' : undefined}
+            onChange={(event) => updateField('price', event.target.value)}
+            placeholder="24.99"
+          />
+          {fieldErrors.price && (
+            <p id="product-price-error" className="field-error">
+              {fieldErrors.price}
+            </p>
+          )}
         </div>
         <div className="field">
           <label htmlFor="product-stock">Stock</label>
-          <input id="product-stock" data-testid="product-stock" type="number" min="0" step="1" value={fields.stock} onChange={(event) => updateField('stock', event.target.value)} placeholder="120" />
-          {fieldErrors.stock && <p className="field-error">{fieldErrors.stock}</p>}
+          <input
+            id="product-stock"
+            data-testid="product-stock"
+            type="number"
+            min="0"
+            step="1"
+            value={fields.stock}
+            aria-invalid={fieldErrors.stock ? true : undefined}
+            aria-describedby={fieldErrors.stock ? 'product-stock-error' : undefined}
+            onChange={(event) => updateField('stock', event.target.value)}
+            placeholder="120"
+          />
+          {fieldErrors.stock && (
+            <p id="product-stock-error" className="field-error">
+              {fieldErrors.stock}
+            </p>
+          )}
         </div>
       </div>
       <div className="form-actions">

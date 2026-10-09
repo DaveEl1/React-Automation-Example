@@ -33,28 +33,44 @@ export function DataTableElement() {
   return (
     <section className="ui-element-block">
       <h3>Data table</h3>
-      <table className="data-table">
-        <thead>
-          <tr>
-            <th data-testid="ui-data-table-sort-name" onClick={() => toggleSort('name')} style={{ cursor: 'pointer' }}>
-              Name {sortKey === 'name' ? (ascending ? '↑' : '↓') : ''}
-            </th>
-            <th>Category</th>
-            <th data-testid="ui-data-table-sort-price" onClick={() => toggleSort('price')} style={{ cursor: 'pointer' }}>
-              Price {sortKey === 'price' ? (ascending ? '↑' : '↓') : ''}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {sorted.map((row) => (
-            <tr key={row.id} data-testid={`ui-data-table-row-${row.id}`}>
-              <td>{row.name}</td>
-              <td>{row.category}</td>
-              <td>${row.price}</td>
+      <div className="table-scroll">
+        <table className="data-table">
+          <thead>
+            <tr>
+              <th aria-sort={sortKey === 'name' ? (ascending ? 'ascending' : 'descending') : 'none'}>
+                <button
+                  type="button"
+                  className="th-sort"
+                  data-testid="ui-data-table-sort-name"
+                  onClick={() => toggleSort('name')}
+                >
+                  Name {sortKey === 'name' ? (ascending ? '↑' : '↓') : ''}
+                </button>
+              </th>
+              <th>Category</th>
+              <th className="num" aria-sort={sortKey === 'price' ? (ascending ? 'ascending' : 'descending') : 'none'}>
+                <button
+                  type="button"
+                  className="th-sort"
+                  data-testid="ui-data-table-sort-price"
+                  onClick={() => toggleSort('price')}
+                >
+                  Price {sortKey === 'price' ? (ascending ? '↑' : '↓') : ''}
+                </button>
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {sorted.map((row) => (
+              <tr key={row.id} data-testid={`ui-data-table-row-${row.id}`}>
+                <td>{row.name}</td>
+                <td>{row.category}</td>
+                <td className="num">${row.price}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
   );
 }

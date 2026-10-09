@@ -12,23 +12,26 @@ import { CheckoutForm } from './forms/CheckoutForm';
 export function FormsPage() {
   return (
     <main className="page forms-page">
-      <h1>Forms</h1>
-      <p>Common form patterns used in business applications.</p>
+      <header className="page-head">
+        <p className="eyebrow">Pattern library · 10 forms</p>
+        <h1>Forms</h1>
+        <p>Common form patterns used in business applications, from sign-in to checkout.</p>
+      </header>
 
-      <h2>Authentication</h2>
+      <h2 className="section-head">Authentication</h2>
       <LoginForm />
       <RegistrationForm />
 
-      <h2>Data Entry</h2>
+      <h2 className="section-head">Data entry</h2>
       <ContactForm />
       <ProfileForm />
       <SubscriptionForm />
 
-      <h2>Transactions</h2>
+      <h2 className="section-head">Transactions</h2>
       <PaymentForm />
       <CheckoutForm />
 
-      <h2>Feedback & Preferences</h2>
+      <h2 className="section-head">Feedback &amp; preferences</h2>
       <SurveyForm />
       <SettingsForm />
       <SearchFilterForm />

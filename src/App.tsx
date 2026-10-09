@@ -95,10 +95,11 @@ export default function App() {
             <span className="brand-mark" aria-hidden="true"></span>
             Reach Catalog
           </button>
-          <nav className="site-nav">
+          <nav className="site-nav" aria-label="Main">
             <button
               type="button"
               data-testid="nav-home"
+              aria-current={view === 'home' ? 'page' : undefined}
               className={view === 'home' ? 'nav-link active' : 'nav-link'}
               onClick={() => setView('home')}
             >
@@ -107,6 +108,7 @@ export default function App() {
             <button
               type="button"
               data-testid="nav-products"
+              aria-current={view === 'products' ? 'page' : undefined}
               className={view === 'products' ? 'nav-link active' : 'nav-link'}
               onClick={() => setView('products')}
             >
@@ -115,6 +117,7 @@ export default function App() {
             <button
               type="button"
               data-testid="nav-forms"
+              aria-current={view === 'forms' ? 'page' : undefined}
               className={view === 'forms' ? 'nav-link active' : 'nav-link'}
               onClick={() => setView('forms')}
             >
@@ -123,6 +126,7 @@ export default function App() {
             <button
               type="button"
               data-testid="nav-ui-elements"
+              aria-current={view === 'ui-elements' ? 'page' : undefined}
               className={view === 'ui-elements' ? 'nav-link active' : 'nav-link'}
               onClick={() => setView('ui-elements')}
             >
@@ -147,13 +151,25 @@ export default function App() {
       {view === 'products' && (
         <main className="page">
           <div className="toolbar">
-            <h1>Products</h1>
+            <div className="toolbar-title">
+              <h1>Products</h1>
+              {!isLoading && !error && (
+                <span className="count-chip">
+                  {products.length} {products.length === 1 ? 'product' : 'products'}
+                </span>
+              )}
+            </div>
             <label className="error-toggle">
               <input
                 type="checkbox"
                 data-testid="simulate-errors-toggle"
                 checked={simulateErrors}
-                onChange={(event) => setSimulateErrors(event.target.checked)}
+                onChange={(event) => {
+                  setSimulateErrors(event.target.checked);
+                  if (event.target.checked) {
+                    refresh();
+                  }
+                }}
               />
               Simulate API errors
             </label>
