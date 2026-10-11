@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ProductsApiClient } from '../api/productsApi';
 import type { CreateProductInput, Product } from '../types/product';
 
@@ -17,15 +17,21 @@ export function useProducts(api: ProductsApiClient): UseProductsResult {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const latestLoadId = useRef(0);
+
   const load = useCallback(async () => {
+    const loadId = ++latestLoadId.current;
     setIsLoading(true);
     setError(null);
     try {
-      setProducts(await api.listProducts());
+      const loaded = await api.listProducts();
+      if (loadId === latestLoadId.current) setProducts(loaded);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong while loading products.');
+      if (loadId === latestLoadId.current) {
+        setError(err instanceof Error ? err.message : 'Something went wrong while loading products.');
+      }
     } finally {
-      setIsLoading(false);
+      if (loadId === latestLoadId.current) setIsLoading(false);
     }
   }, [api]);
 

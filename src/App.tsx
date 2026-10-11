@@ -181,18 +181,19 @@ export default function App() {
             <StatusBanner kind="error" message={error} onRetry={() => refresh()} />
           ) : null}
 
+          <ProductForm
+            key={formState.mode === 'edit' ? formState.product.id : 'create'}
+            title={formState.mode === 'edit' ? `Edit ${formState.product.name}` : 'Add a product'}
+            submitLabel={formState.mode === 'edit' ? 'Save changes' : 'Add product'}
+            initialValues={formState.mode === 'edit' ? formState.product : undefined}
+            existingSkus={existingSkus}
+            isSubmitting={isSubmitting}
+            onSubmit={formState.mode === 'edit' ? handleUpdateSubmit : handleCreateSubmit}
+            onCancel={() => openCreateForm()}
+          />
+
           {!isLoading && !error && (
             <>
-              <ProductForm
-                key={formState.mode === 'edit' ? formState.product.id : 'create'}
-                title={formState.mode === 'edit' ? `Edit ${formState.product.name}` : 'Add a product'}
-                submitLabel={formState.mode === 'edit' ? 'Save changes' : 'Add product'}
-                initialValues={formState.mode === 'edit' ? formState.product : undefined}
-                existingSkus={existingSkus}
-                isSubmitting={isSubmitting}
-                onSubmit={formState.mode === 'edit' ? handleUpdateSubmit : handleCreateSubmit}
-                onCancel={() => openCreateForm()}
-              />
               <ProductTable
                 products={products}
                 isBusy={isLoading || isDeleting}
