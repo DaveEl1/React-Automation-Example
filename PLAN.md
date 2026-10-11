@@ -44,7 +44,7 @@ One pure function (`validateProduct`) is shared by the form (UX) and the mock AP
 ## Project structure
 
 ```
-C:\Dev\Reach example\
+C:\Dev\React Automation Example\
 ├── PLAN.md
 ├── CodingStandards.md
 ├── package.json

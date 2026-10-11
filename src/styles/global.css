@@ -1,4 +1,4 @@
-/* Reach Catalog stylesheet entry — layered imports, see PLAN.md styling decision. */
+/* React Automation Example stylesheet entry — layered imports, see PLAN.md styling decision. */
 @import './base.css';
 @import './components.css';
 @import './pages.css';

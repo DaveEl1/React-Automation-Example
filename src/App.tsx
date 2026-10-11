@@ -93,7 +93,7 @@ export default function App() {
         <div className="site-header-inner">
           <button type="button" data-testid="site-brand" className="brand" onClick={() => setView('home')}>
             <span className="brand-mark" aria-hidden="true"></span>
-            Reach Catalog
+            React Automation Example
           </button>
           <nav className="site-nav" aria-label="Main">
             <button

@@ -51,7 +51,7 @@ export function HomePage({ onNavigateToProducts }: HomePageProps) {
       <section className="hero">
         <div>
           <p className="eyebrow">React + TypeScript CRUD demo</p>
-          <h1 className="hero-title">Reach Catalog</h1>
+          <h1 className="hero-title">React Automation Example</h1>
           <p className="hero-lede">
             A working demo of the four operations every product catalog runs on — backed by a mock API that loads,
             fails, and retries like the real thing.
