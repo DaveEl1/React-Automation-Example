@@ -10,7 +10,17 @@ interface ConfirmDialogProps {
   onCancel: () => void;
 }
 
+/** Moves focus to the next or previous enabled button in the dialog, wrapping at the ends. */
+function moveFocusWithin(dialog: HTMLElement, backwards: boolean): void {
+  const buttons = Array.from(dialog.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'));
+  if (buttons.length === 0) return;
+  const current = buttons.findIndex((button) => button === document.activeElement);
+  const next = backwards ? (current <= 0 ? buttons.length - 1 : current - 1) : (current + 1) % buttons.length;
+  buttons[next].focus();
+}
+
 export function ConfirmDialog({ title, message, confirmLabel, isBusy, error, onConfirm, onCancel }: ConfirmDialogProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
   const onCancelRef = useRef(onCancel);
   const isBusyRef = useRef(isBusy);
@@ -25,6 +35,10 @@ export function ConfirmDialog({ title, message, confirmLabel, isBusy, error, onC
       if (event.key === 'Escape' && !isBusyRef.current) {
         onCancelRef.current();
       }
+      if (event.key === 'Tab' && dialogRef.current) {
+        event.preventDefault();
+        moveFocusWithin(dialogRef.current, event.shiftKey);
+      }
     };
 
     window.addEventListener('keydown', handleKeyDown);
@@ -37,6 +51,7 @@ export function ConfirmDialog({ title, message, confirmLabel, isBusy, error, onC
   return (
     <div className="modal-overlay">
       <div
+        ref={dialogRef}
         data-testid="confirm-dialog"
         className="modal"
         role="dialog"

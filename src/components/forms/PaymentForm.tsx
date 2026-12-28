@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { isCardExpired } from '../../utils/cardExpiry';
 
 interface Result {
   kind: 'success' | 'error';
@@ -25,6 +26,10 @@ export function PaymentForm() {
     }
     if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)) {
       setResult({ kind: 'error', message: 'Expiry must be in MM/YY format.' });
+      return;
+    }
+    if (isCardExpired(expiry)) {
+      setResult({ kind: 'error', message: 'Card has expired.' });
       return;
     }
     if (!/^\d{3,4}$/.test(cvc)) {

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createProductsApi } from './api/productsApi';
 import type { Product } from './types/product';
 import { useProducts } from './hooks/useProducts';
+import { useView } from './hooks/useView';
 import { ConfirmDialog } from './components/ConfirmDialog';
 import { HomePage } from './components/HomePage';
 import { ProductForm } from './components/ProductForm';
@@ -10,12 +11,10 @@ import { StatusBanner } from './components/StatusBanner';
 import { FormsPage } from './components/FormsPage';
 import { UiElementsPage } from './components/UiElementsPage';
 
-type View = 'home' | 'products' | 'forms' | 'ui-elements';
-
 type FormState = { mode: 'create' } | { mode: 'edit'; product: Product };
 
 export default function App() {
-  const [view, setView] = useState<View>('home');
+  const [view, navigate] = useView();
   const [simulateErrors, setSimulateErrors] = useState(false);
   const simulateErrorsRef = useRef(simulateErrors);
 
@@ -30,10 +29,22 @@ export default function App() {
   const { products, isLoading, error, refresh, createProduct, updateProduct, deleteProduct } = useProducts(api);
 
   const [formState, setFormState] = useState<FormState>({ mode: 'create' });
+  const [createFormId, setCreateFormId] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<Product | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  // Back and Forward can leave Products while the delete dialog is open; it should not be waiting on return.
+  useEffect(() => {
+    if (view !== 'products') {
+      setDeleteTarget(null);
+      setDeleteError(null);
+    }
+  }, [view]);
+
+  // A failed refresh keeps showing the products from the last successful load.
+  const showProducts = !isLoading && (!error || products.length > 0);
 
   const editingId = formState.mode === 'edit' ? formState.product.id : null;
   const existingSkus = useMemo(
@@ -41,7 +52,11 @@ export default function App() {
     [products, editingId],
   );
 
-  const openCreateForm = (): void => setFormState({ mode: 'create' });
+  // A new id gives the form a new key, so it starts empty even when it was already in create mode.
+  const openCreateForm = (): void => {
+    setFormState({ mode: 'create' });
+    setCreateFormId((id) => id + 1);
+  };
 
   const openEditForm = (product: Product): void => {
     setFormState({ mode: 'edit', product });
@@ -91,7 +106,7 @@ export default function App() {
     <div className="app-shell">
       <header className="site-header">
         <div className="site-header-inner">
-          <button type="button" data-testid="site-brand" className="brand" onClick={() => setView('home')}>
+          <button type="button" data-testid="site-brand" className="brand" onClick={() => navigate('home')}>
             <span className="brand-mark" aria-hidden="true"></span>
             React Automation Example
           </button>
@@ -101,7 +116,7 @@ export default function App() {
               data-testid="nav-home"
               aria-current={view === 'home' ? 'page' : undefined}
               className={view === 'home' ? 'nav-link active' : 'nav-link'}
-              onClick={() => setView('home')}
+              onClick={() => navigate('home')}
             >
               Home
             </button>
@@ -110,7 +125,7 @@ export default function App() {
               data-testid="nav-products"
               aria-current={view === 'products' ? 'page' : undefined}
               className={view === 'products' ? 'nav-link active' : 'nav-link'}
-              onClick={() => setView('products')}
+              onClick={() => navigate('products')}
             >
               Products
             </button>
@@ -119,7 +134,7 @@ export default function App() {
               data-testid="nav-forms"
               aria-current={view === 'forms' ? 'page' : undefined}
               className={view === 'forms' ? 'nav-link active' : 'nav-link'}
-              onClick={() => setView('forms')}
+              onClick={() => navigate('forms')}
             >
               Forms
             </button>
@@ -128,7 +143,7 @@ export default function App() {
               data-testid="nav-ui-elements"
               aria-current={view === 'ui-elements' ? 'page' : undefined}
               className={view === 'ui-elements' ? 'nav-link active' : 'nav-link'}
-              onClick={() => setView('ui-elements')}
+              onClick={() => navigate('ui-elements')}
             >
               UI Elements
             </button>
@@ -137,7 +152,7 @@ export default function App() {
       </header>
 
       {view === 'home' && (
-        <HomePage onNavigateToProducts={() => setView('products')} />
+        <HomePage onNavigateToProducts={() => navigate('products')} />
       )}
 
       {view === 'forms' && (
@@ -153,7 +168,7 @@ export default function App() {
           <div className="toolbar">
             <div className="toolbar-title">
               <h1>Products</h1>
-              {!isLoading && !error && (
+              {showProducts && (
                 <span className="count-chip">
                   {products.length} {products.length === 1 ? 'product' : 'products'}
                 </span>
@@ -182,7 +197,7 @@ export default function App() {
           ) : null}
 
           <ProductForm
-            key={formState.mode === 'edit' ? formState.product.id : 'create'}
+            key={formState.mode === 'edit' ? formState.product.id : `create-${createFormId}`}
             title={formState.mode === 'edit' ? `Edit ${formState.product.name}` : 'Add a product'}
             submitLabel={formState.mode === 'edit' ? 'Save changes' : 'Add product'}
             initialValues={formState.mode === 'edit' ? formState.product : undefined}
@@ -192,7 +207,7 @@ export default function App() {
             onCancel={() => openCreateForm()}
           />
 
-          {!isLoading && !error && (
+          {showProducts && (
             <>
               <ProductTable
                 products={products}
