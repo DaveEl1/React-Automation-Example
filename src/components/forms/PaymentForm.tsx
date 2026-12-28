@@ -46,13 +46,13 @@ export function PaymentForm() {
     <section className="ui-element-block">
       <h3>Card payment</h3>
       <p className="hint">Demo only — no real charge is made. Try 4242 4242 4242 4242.</p>
-      <form onSubmit={handleSubmit} noValidate>
+      <form data-testid="payment-form" onSubmit={handleSubmit} noValidate>
         <div className="form-grid">
           <div className="field field-wide">
             <label htmlFor="pay-cardholder">Cardholder name</label>
             <input
               id="pay-cardholder"
-              data-testid="ui-text-field"
+              data-testid="pay-cardholder"
               type="text"
               value={cardholder}
               onChange={(event) => setCardholder(event.target.value)}
@@ -63,7 +63,7 @@ export function PaymentForm() {
             <label htmlFor="pay-card-number">Card number</label>
             <input
               id="pay-card-number"
-              data-testid="ui-text-field"
+              data-testid="pay-card-number"
               type="text"
               inputMode="numeric"
               value={cardNumber}
@@ -75,7 +75,7 @@ export function PaymentForm() {
             <label htmlFor="pay-expiry">Expiry (MM/YY)</label>
             <input
               id="pay-expiry"
-              data-testid="ui-text-field"
+              data-testid="pay-expiry"
               type="text"
               value={expiry}
               onChange={(event) => setExpiry(event.target.value)}
@@ -86,7 +86,7 @@ export function PaymentForm() {
             <label htmlFor="pay-cvc">CVC</label>
             <input
               id="pay-cvc"
-              data-testid="ui-text-field"
+              data-testid="pay-cvc"
               type="text"
               inputMode="numeric"
               value={cvc}
@@ -96,11 +96,11 @@ export function PaymentForm() {
           </div>
         </div>
         <div className="form-actions">
-          <button type="submit" data-testid="ui-button" className="btn-primary">Pay $49.00</button>
+          <button type="submit" data-testid="pay-button" className="btn-primary">Pay $49.00</button>
         </div>
       </form>
       {result && (
-        <div data-testid="ui-alert" className={`output-box ${result.kind}`} role="status">
+        <div data-testid="payment-result" className={`output-box ${result.kind}`} role="status">
           {result.message}
         </div>
       )}

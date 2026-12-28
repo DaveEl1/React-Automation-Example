@@ -35,13 +35,13 @@ export function ContactForm() {
     <section className="ui-element-block">
       <h3>Contact us</h3>
       <p className="hint">We usually reply within one business day.</p>
-      <form onSubmit={handleSubmit} noValidate>
+      <form data-testid="contact-form" onSubmit={handleSubmit} noValidate>
         <div className="form-grid">
           <div className="field">
             <label htmlFor="contact-name">Name</label>
             <input
               id="contact-name"
-              data-testid="ui-text-field"
+              data-testid="contact-name"
               type="text"
               value={name}
               onChange={(event) => setName(event.target.value)}
@@ -52,7 +52,7 @@ export function ContactForm() {
             <label htmlFor="contact-email">Email</label>
             <input
               id="contact-email"
-              data-testid="ui-text-field"
+              data-testid="contact-email"
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
@@ -63,7 +63,7 @@ export function ContactForm() {
             <label htmlFor="contact-subject">Subject</label>
             <select
               id="contact-subject"
-              data-testid="ui-select"
+              data-testid="contact-subject"
               value={subject}
               onChange={(event) => setSubject(event.target.value)}
             >
@@ -78,7 +78,7 @@ export function ContactForm() {
             <label htmlFor="contact-message">Message</label>
             <textarea
               id="contact-message"
-              data-testid="ui-textarea"
+              data-testid="contact-message"
               rows={4}
               value={message}
               onChange={(event) => setMessage(event.target.value)}
@@ -87,11 +87,11 @@ export function ContactForm() {
           </div>
         </div>
         <div className="form-actions">
-          <button type="submit" data-testid="ui-button" className="btn-primary">Send message</button>
+          <button type="submit" data-testid="send-message-button" className="btn-primary">Send message</button>
         </div>
       </form>
       {result && (
-        <div data-testid="ui-alert" className={`output-box ${result.kind}`} role="status">
+        <div data-testid="contact-result" className={`output-box ${result.kind}`} role="status">
           {result.message}
         </div>
       )}

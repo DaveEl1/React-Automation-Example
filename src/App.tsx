@@ -90,11 +90,16 @@ export default function App() {
 
   const confirmDelete = async (): Promise<void> => {
     if (!deleteTarget) return;
+    const deletedId = deleteTarget.id;
     setIsDeleting(true);
     setDeleteError(null);
     try {
-      await deleteProduct(deleteTarget.id);
+      await deleteProduct(deletedId);
       closeDeleteDialog();
+      // A deleted product can no longer be saved, so stop editing it.
+      setFormState((current) =>
+        current.mode === 'edit' && current.product.id === deletedId ? { mode: 'create' } : current,
+      );
     } catch (err) {
       setDeleteError(err instanceof Error ? err.message : 'Something went wrong while deleting the product.');
     } finally {

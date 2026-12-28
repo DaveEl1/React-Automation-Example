@@ -35,13 +35,13 @@ export function LoginForm() {
     <section className="ui-element-block">
       <h3>Sign in</h3>
       <p className="hint">Use any email and a password of at least 8 characters.</p>
-      <form onSubmit={handleSubmit} noValidate>
+      <form data-testid="login-form" onSubmit={handleSubmit} noValidate>
         <div className="form-grid">
           <div className="field field-wide">
             <label htmlFor="login-email">Email</label>
             <input
               id="login-email"
-              data-testid="ui-text-field"
+              data-testid="login-email"
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
@@ -52,7 +52,7 @@ export function LoginForm() {
             <label htmlFor="login-password">Password</label>
             <input
               id="login-password"
-              data-testid="ui-text-field"
+              data-testid="login-password"
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
@@ -63,7 +63,7 @@ export function LoginForm() {
         <label className="checkbox-label">
           <input
             id="login-remember"
-            data-testid="ui-checkbox"
+            data-testid="login-remember"
             type="checkbox"
             checked={rememberMe}
             onChange={(event) => setRememberMe(event.target.checked)}
@@ -71,11 +71,11 @@ export function LoginForm() {
           Remember me on this device
         </label>
         <div className="form-actions">
-          <button type="submit" data-testid="ui-button" className="btn-primary">Sign in</button>
+          <button type="submit" data-testid="sign-in-button" className="btn-primary">Sign in</button>
         </div>
       </form>
       {result && (
-        <div data-testid="ui-alert" className={`output-box ${result.kind}`} role="status">
+        <div data-testid="login-result" className={`output-box ${result.kind}`} role="status">
           {result.message}
         </div>
       )}
